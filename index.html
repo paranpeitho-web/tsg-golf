@@ -221,6 +221,38 @@ html,body{font-family:'Pretendard',sans-serif;background:var(--cream);color:var(
 .error-title{font-size:13px;font-weight:700;color:#DC2626;margin-bottom:6px;}
 .error-msg{font-size:12px;color:#DC2626;line-height:1.6;}
 .retry-btn{margin-top:10px;padding:8px 20px;background:var(--g8);color:#fff;border:none;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;}
+
+/* 38차 연말대회 — 홈 공지 */
+#home-event[hidden],#home-summary[hidden]{display:none!important;}
+.event-card{margin:16px 16px 0;background:var(--white);border:1px solid var(--tborder);border-radius:var(--rlg);overflow:hidden;box-shadow:0 2px 8px rgba(42,26,80,.08);}
+.event-head{padding:17px 16px 15px;background:linear-gradient(135deg,var(--t8),var(--t7));color:#fff;border-bottom:2px solid var(--gold);}
+.event-kicker{font-size:11px;font-weight:700;color:var(--gold2);letter-spacing:.5px;}
+.event-title{font-size:23px;font-weight:800;line-height:1.25;margin:5px 0 12px;}
+.event-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.event-meta>div{padding:9px 11px;border-radius:9px;background:rgba(255,255,255,.10);min-width:0;}
+.event-meta small{display:block;font-size:11px;color:#e8d8ff;margin-bottom:3px;}
+.event-meta strong{font-size:16px;line-height:1.35;display:block;}
+.event-place{font-size:13px;font-weight:600;margin-top:10px;}
+.event-body{padding:12px 14px 4px;}
+.event-holes{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.event-hole{border-radius:10px;background:var(--t0);padding:10px 11px;color:var(--t8);display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:12px;font-weight:700;}
+.event-hole strong{font-size:20px;white-space:nowrap;}
+.event-rules{background:var(--gold0);border-left:3px solid var(--gold);border-radius:8px;margin:10px 0;padding:10px 11px;font-size:13px;line-height:1.55;color:#654322;}
+.event-rules strong{display:block;font-size:13px;color:#805025;margin-bottom:2px;}
+.event-detail{border-top:1px solid var(--tborder);}
+.event-detail summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:44px;padding:11px 2px;font-size:14px;font-weight:750;color:var(--t8);cursor:pointer;}
+.event-detail summary::-webkit-details-marker{display:none;}
+.event-detail summary::after{content:'+';font-size:20px;font-weight:400;color:var(--t6);line-height:1;}
+.event-detail[open] summary::after{content:'−';}
+.event-detail summary:focus-visible{outline:2px solid var(--t5);outline-offset:2px;border-radius:5px;}
+.event-detail summary span{font-size:11px;color:var(--muted);font-weight:500;margin-left:auto;}
+.event-detail-content{padding:0 2px 12px;font-size:13px;line-height:1.55;}
+.event-team{display:grid;grid-template-columns:40px 1fr auto;align-items:start;gap:8px;padding:8px 0;border-bottom:1px solid var(--tborder);}
+.event-team:last-child,.event-prize:last-child{border-bottom:none;}
+.event-team b,.event-prize b{color:var(--t7);}
+.event-team .event-average{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;}
+.event-prize{display:grid;grid-template-columns:59px 1fr;gap:7px;padding:7px 0;border-bottom:1px solid var(--tborder);}
+.event-notes p+p{margin-top:8px;}
 </style>
 </head>
 <body>
@@ -238,12 +270,61 @@ html,body{font-family:'Pretendard',sans-serif;background:var(--cream);color:var(
   <div id="scroll-area">
     <!-- HOME -->
     <div class="page active" id="page-home">
+
+      <section id="home-event" class="event-card" aria-labelledby="event-title" data-expires="2026-12-21T00:00:00+13:00" hidden>
+        <div class="event-head">
+          <div class="event-kicker">🏆 38차 모임 · 공식 대회</div>
+          <h1 class="event-title" id="event-title">2026 연말대회</h1>
+          <div class="event-meta">
+            <div><small>일시</small><strong>12월 20일 (일)</strong></div>
+            <div><small>티오프</small><strong>오전 8:52</strong></div>
+          </div>
+          <div class="event-place">📍 오모코로아 골프클럽</div>
+        </div>
+        <div class="event-body">
+          <div class="event-holes" aria-label="특별상 홀">
+            <div class="event-hole">🎯 니어홀 <strong>11번</strong></div>
+            <div class="event-hole">💨 롱기홀 <strong>18번</strong></div>
+          </div>
+          <div class="event-rules"><strong>경기 규칙</strong>뒷문 열고 · 오케이 없음<br>스테이블포드 점수도 기재 (모임핸디 적용)</div>
+          <details class="event-detail" id="event-teams">
+            <summary>팀 편성 <span>4팀 · 13명</span></summary>
+            <div class="event-detail-content">
+              <div class="event-team"><b>1팀</b><span>김진명, 박종일, 이태호, 배창원</span><span class="event-average">평균 88.9</span></div>
+              <div class="event-team"><b>2팀</b><span>이규호, 김갑기, 윤진호</span><span class="event-average">평균 88.7</span></div>
+              <div class="event-team"><b>3팀</b><span>박성호, 이상요, 이영록</span><span class="event-average">평균 88.7</span></div>
+              <div class="event-team"><b>4팀</b><span>이창우, 홍만기, 최창구</span><span class="event-average">평균 89.0</span></div>
+            </div>
+          </details>
+          <details class="event-detail" id="event-prizes">
+            <summary>대회 상품 <span>순위 · 특별상</span></summary>
+            <div class="event-detail-content">
+              <div class="event-prize"><b>1등</b><span>$300 클럽룸 바우처</span></div>
+              <div class="event-prize"><b>메달</b><span>$200 · 골프공 한 박스</span></div>
+              <div class="event-prize"><b>2등</b><span>$200 PAK'nSAVE 바우처</span></div>
+              <div class="event-prize"><b>3등</b><span>$150 클럽룸 바우처</span></div>
+              <div class="event-prize"><b>4등</b><span>$100 클럽룸 바우처</span></div>
+              <div class="event-prize"><b>니어</b><span>꿀 한 통 · 초유 하나</span></div>
+              <div class="event-prize"><b>롱기</b><span>꿀 한 통 · 초유 하나</span></div>
+              <div class="event-prize"><b>히든홀</b><span>꼬꼬닭 $100 · 초유 하나</span></div>
+            </div>
+          </details>
+          <details class="event-detail" id="event-notices">
+            <summary>망년회 및 추가 공지</summary>
+            <div class="event-detail-content event-notes">
+              <p>테푸케 골프클럽의 단체 부킹이 어려워 이번 연말대회는 오모코로아 골프클럽에서 개최합니다.</p>
+              <p><strong>당일 저녁 망년회 예정</strong><br>참석 불가하신 분은 알려주세요.</p>
+              <p>지난 타우랑가 vs 오마누에 참가하신 타우랑가 회원분들은 $50씩 모임계좌로 입금해 주세요.</p>
+            </div>
+          </details>
+        </div>
+      </section>
       <div id="home-loading" class="loading-wrap">
         <div class="loading-spinner"></div>
         <div class="loading-text">데이터 불러오는 중...</div>
       </div>
       <div id="home-content" style="display:none">
-        <div class="stat-row">
+        <div class="stat-row" id="home-summary">
           <div class="sc"><div class="sl">총 멤버</div><div class="sv" id="home-members">—</div><div class="ss">명</div></div>
           <div class="sc"><div class="sl">총 모임</div><div class="sv" id="home-total-mtg">—</div><div class="ss">차</div></div>
           <div class="sc gold"><div class="sl">전체 평균</div><div class="sv" id="home-avg">—</div><div class="ss">타수</div></div>
@@ -449,6 +530,17 @@ html,body{font-family:'Pretendard',sans-serif;background:var(--cream);color:var(
 <div class="toast" id="toast"></div>
 
 <script>
+
+/* 연말대회 공지는 NZ 현지 12월 20일 종료까지 표시하며, 다음 날에는 기존 통계 카드로 복귀한다. */
+function syncHomeEvent(){
+  const event=document.getElementById('home-event');
+  const summary=document.getElementById('home-summary');
+  const active=Date.now()<Date.parse(event.dataset.expires);
+  event.hidden=!active;
+  summary.hidden=active;
+}
+syncHomeEvent();
+
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyTz9k2Aidcq_I1QRhlSmdmlvK4LVIP8zqbhdGBqWAqVTFDIJxU8CXq2QdmP_ybCGFKJg/exec';
 
 // 전역 데이터
