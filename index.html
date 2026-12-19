@@ -278,6 +278,8 @@ html,body{font-family:'Pretendard',sans-serif;background:var(--cream);color:var(
 .hc-table .hc-proposed{color:var(--t7);font-weight:750;}
 .hc-table .hc-delta.down{color:var(--g7);font-weight:750;}
 .hc-table .hc-delta.up{color:#a33b2c;font-weight:750;}
+.hc-new-members th:first-child,.hc-new-members td:first-child{width:31%;}
+.hc-new-members th:last-child,.hc-new-members td:last-child{text-align:left;padding-left:8px;white-space:normal;overflow-wrap:anywhere;}
 .hc-count{display:block;font-size:10px;font-weight:400;color:var(--muted);}
 .hc-overview{margin-bottom:8px;padding:9px 11px;background:var(--gold0);border-radius:9px;font-size:12px;line-height:1.55;color:#654322;}
 </style>
@@ -565,7 +567,22 @@ html,body{font-family:'Pretendard',sans-serif;background:var(--cream);color:var(
             <tbody id="hc-compare-rows"><tr><td colspan="4">데이터를 불러오는 중입니다.</td></tr></tbody>
           </table>
         </div>
-        <p class="hc-info">소수점 한 자리 기준 · 증감 = 변경안 − 기존. 불참 경기 제외.<br>10경기 미만: 변경안은 참가 기록에서 좋은 최대 7경기 평균(비교용 잠정 기준). 기존 방식은 5경기 미만 단순 평균.</p>
+        <p class="hc-info">소수점 한 자리 기준 · 증감 = 변경안 − 기존. 불참 경기 제외. 기존 방식은 5경기 미만 단순 평균.</p>
+        <div class="hc-subtitle">신규 회원 산정 기준 (변경안)</div>
+        <div class="card">
+          <table class="hc-table hc-new-members">
+            <thead><tr><th scope="col">참가 기록</th><th scope="col">산정 방식</th></tr></thead>
+            <tbody>
+              <tr><td>1~4회</td><td>전체 평균</td></tr>
+              <tr><td>5회</td><td>좋은 4개 평균</td></tr>
+              <tr><td>6~7회</td><td>좋은 5개 평균</td></tr>
+              <tr><td>8회</td><td>좋은 6개 평균</td></tr>
+              <tr><td>9~10회</td><td>좋은 7개 평균</td></tr>
+              <tr><td>11회 이상</td><td>최근 10회 중 좋은 7개 평균</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hc-info">5회 참가 회원에게도 나쁜 기록 3개를 제외하면 2개 기록만 남습니다. 참가 횟수에 따라 제외할 기록 수를 조정해 신규 회원의 핸디가 지나치게 적은 기록으로 결정되지 않도록 합니다.</p>
         <p class="hc-info" style="margin-bottom:14px">※ 변경안은 공식 Golf NZ 핸디캡 인덱스가 아닌 TSG 모임핸디 비교안입니다.</p>
       </div>
     </div>
@@ -731,7 +748,9 @@ function hcp(m){
 // 비교용 계산: 공식 모임핸디(hcp) 및 기존 랭킹에는 영향을 주지 않는다.
 function proposedHcp(m){
   const scores=att(m).slice(-10).sort((a,b)=>a-b);
-  return scores.length?avg(scores.slice(0,7)):null;
+  const n=scores.length;
+  const count=n<=4?n:n===5?4:n<=7?5:n===8?6:7;
+  return n?avg(scores.slice(0,count)):null;
 }
 function renderHandicapComparison(){
   const tbody=document.getElementById('hc-compare-rows');
