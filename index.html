@@ -221,6 +221,72 @@ html,body{font-family:'Pretendard',sans-serif;background:var(--cream);color:var(
 .error-title{font-size:13px;font-weight:700;color:#DC2626;margin-bottom:6px;}
 .error-msg{font-size:12px;color:#DC2626;line-height:1.6;}
 .retry-btn{margin-top:10px;padding:8px 20px;background:var(--g8);color:#fff;border:none;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;}
+
+/* 38차 연말대회 — 홈 공지 */
+#home-event[hidden],#home-summary[hidden]{display:none!important;}
+.event-card{margin:16px 16px 0;background:var(--white);border:1px solid var(--tborder);border-radius:var(--rlg);overflow:hidden;box-shadow:0 2px 8px rgba(42,26,80,.08);}
+.event-head{padding:17px 16px 15px;background:linear-gradient(135deg,var(--t8),var(--t7));color:#fff;border-bottom:2px solid var(--gold);}
+.event-kicker{font-size:11px;font-weight:700;color:var(--gold2);letter-spacing:.5px;}
+.event-title{font-size:23px;font-weight:800;line-height:1.25;margin:5px 0 12px;}
+.event-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.event-meta>div{padding:9px 11px;border-radius:9px;background:rgba(255,255,255,.10);min-width:0;}
+.event-meta small{display:block;font-size:11px;color:#e8d8ff;margin-bottom:3px;}
+.event-meta strong{font-size:16px;line-height:1.35;display:block;}
+.event-place{font-size:13px;font-weight:600;margin-top:10px;}
+.event-body{padding:12px 14px 4px;}
+.event-holes{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.event-hole{border-radius:10px;background:var(--t0);padding:10px 11px;color:var(--t8);display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:12px;font-weight:700;}
+.event-hole strong{font-size:20px;white-space:nowrap;}
+.event-rules{background:var(--gold0);border-left:3px solid var(--gold);border-radius:8px;margin:10px 0;padding:10px 11px;font-size:13px;line-height:1.55;color:#654322;}
+.event-rules strong{display:block;font-size:13px;color:#805025;margin-bottom:2px;}
+.event-detail{border-top:1px solid var(--tborder);}
+.event-detail summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:44px;padding:11px 2px;font-size:14px;font-weight:750;color:var(--t8);cursor:pointer;}
+.event-detail summary::-webkit-details-marker{display:none;}
+.event-detail summary::after{content:'+';font-size:20px;font-weight:400;color:var(--t6);line-height:1;}
+.event-detail[open] summary::after{content:'−';}
+.event-detail summary:focus-visible{outline:2px solid var(--t5);outline-offset:2px;border-radius:5px;}
+.event-detail summary span{font-size:11px;color:var(--muted);font-weight:500;margin-left:auto;}
+.event-detail-content{padding:0 2px 12px;font-size:13px;line-height:1.55;}
+.event-team{display:grid;grid-template-columns:40px 1fr auto;align-items:start;gap:8px;padding:8px 0;border-bottom:1px solid var(--tborder);}
+.event-team:last-child,.event-prize:last-child{border-bottom:none;}
+.event-team b,.event-prize b{color:var(--t7);}
+.event-team .event-average{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;}
+.event-prize{display:grid;grid-template-columns:59px 1fr;gap:7px;padding:7px 0;border-bottom:1px solid var(--tborder);}
+.event-notes p+p{margin-top:8px;}
+/* 핸디 산정 비교 — 공식 핸디 계산과 분리 */
+#tabbar .tab-btn{min-width:0;}
+@media(max-width:360px){#tabbar .tab-btn .tl{font-size:8.5px;letter-spacing:0;}}
+.hc-intro{background:linear-gradient(135deg,var(--g8),var(--g7));color:#fff;border-radius:var(--rlg);padding:15px 14px;margin-bottom:10px;}
+.hc-intro h1{font-size:20px;margin-bottom:5px;}
+.hc-intro p{font-size:12px;line-height:1.5;color:#e0f0e7;}
+.hc-methods{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:12px;}
+.hc-method{min-width:0;padding:14px;border:1px solid var(--border);border-radius:var(--rmd);background:var(--white);}
+.hc-method.new{border-color:var(--tborder);}
+.hc-badge{display:inline-block;border-radius:20px;background:var(--g1);color:var(--g7);font-weight:700;font-size:11px;line-height:1.5;padding:2px 9px;margin-bottom:7px;}
+.hc-method.new .hc-badge{background:var(--t1);color:var(--t7);}
+.hc-method h2{font-size:18px;color:var(--text);line-height:1.4;margin-bottom:9px;}
+.hc-blocks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-bottom:7px;}
+.hc-blocks span{min-width:0;height:23px;border-radius:4px;background:var(--g5);}
+.hc-method.new .hc-blocks span{background:var(--t5);}
+.hc-blocks span.omit,.hc-method.new .hc-blocks span.omit{background:#D1D5DB;}
+.hc-caption{font-size:12px;line-height:1.5;color:var(--muted);margin-bottom:8px;}
+.hc-method p{font-size:13px;line-height:1.55;margin:4px 0;word-break:keep-all;overflow-wrap:anywhere;}
+.hc-method b{font-size:13px;color:var(--text);margin-right:4px;}
+.hc-subtitle{font-size:14px;font-weight:800;color:var(--g8);margin:14px 0 7px;}
+.hc-info{font-size:11px;color:var(--muted);line-height:1.55;margin:7px 1px;}
+.hc-table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums;}
+.hc-table th{background:var(--g0);font-size:11px;padding:10px 3px;color:var(--g8);text-align:right;font-weight:700;}
+.hc-table th:first-child,.hc-table td:first-child{text-align:left;padding-left:12px;width:30%;}
+.hc-table th:last-child,.hc-table td:last-child{padding-right:10px;}
+.hc-table td{font-size:13px;padding:9px 3px;border-top:1px solid var(--border);text-align:right;white-space:nowrap;}
+.hc-table td:first-child{white-space:normal;overflow-wrap:anywhere;font-weight:650;}
+.hc-table .hc-proposed{color:var(--t7);font-weight:750;}
+.hc-table .hc-delta.down{color:var(--g7);font-weight:750;}
+.hc-table .hc-delta.up{color:#a33b2c;font-weight:750;}
+.hc-new-members th:first-child,.hc-new-members td:first-child{width:31%;}
+.hc-new-members th:last-child,.hc-new-members td:last-child{text-align:left;padding-left:8px;white-space:normal;overflow-wrap:anywhere;}
+.hc-count{display:block;font-size:10px;font-weight:400;color:var(--muted);}
+.hc-overview{margin-bottom:8px;padding:9px 11px;background:var(--gold0);border-radius:9px;font-size:12px;line-height:1.55;color:#654322;}
 </style>
 </head>
 <body>
@@ -238,12 +304,53 @@ html,body{font-family:'Pretendard',sans-serif;background:var(--cream);color:var(
   <div id="scroll-area">
     <!-- HOME -->
     <div class="page active" id="page-home">
+
+      <section id="home-event" class="event-card" aria-labelledby="event-title" data-expires="2026-12-21T00:00:00+13:00" hidden>
+        <div class="event-head">
+          <div class="event-kicker">🏆 38차 모임 · 공식 대회</div>
+          <h1 class="event-title" id="event-title">2026 연말대회</h1>
+          <div class="event-meta">
+            <div><small>일시</small><strong>12월 20일 (일)</strong></div>
+            <div><small>티오프</small><strong>오전 8:52</strong></div>
+          </div>
+          <div class="event-place">📍 오모코로아 골프클럽</div>
+        </div>
+        <div class="event-body">
+          <div class="event-holes" aria-label="특별상 홀">
+            <div class="event-hole">🎯 니어홀 <strong>11번</strong></div>
+            <div class="event-hole">💨 롱기홀 <strong>18번</strong></div>
+          </div>
+          <div class="event-rules"><strong>경기 규칙</strong>뒷문 열고 · 오케이 없음<br>스테이블포드 점수도 기재 (모임핸디 적용)</div>
+          <details class="event-detail" id="event-teams" open>
+            <summary>팀 편성 <span>4팀 · 13명</span></summary>
+            <div class="event-detail-content">
+              <div class="event-team"><b>1팀</b><span>김진명, 박종일, 이태호, 배창원</span><span class="event-average">평균 88.9</span></div>
+              <div class="event-team"><b>2팀</b><span>이규호, 김갑기, 윤진호</span><span class="event-average">평균 88.7</span></div>
+              <div class="event-team"><b>3팀</b><span>박성호, 이상요, 이영록</span><span class="event-average">평균 88.7</span></div>
+              <div class="event-team"><b>4팀</b><span>이창우, 홍만기, 최창구</span><span class="event-average">평균 89.0</span></div>
+            </div>
+          </details>
+          <details class="event-detail" id="event-prizes" open>
+            <summary>대회 상품 <span>순위 · 특별상</span></summary>
+            <div class="event-detail-content">
+              <div class="event-prize"><b>1등</b><span>$300 클럽룸 바우처</span></div>
+              <div class="event-prize"><b>메달</b><span>$200 · 골프공 한 박스</span></div>
+              <div class="event-prize"><b>2등</b><span>$200 PAK'nSAVE 바우처</span></div>
+              <div class="event-prize"><b>3등</b><span>$150 클럽룸 바우처</span></div>
+              <div class="event-prize"><b>4등</b><span>$100 클럽룸 바우처</span></div>
+              <div class="event-prize"><b>니어</b><span>꿀 한 통 · 초유 하나</span></div>
+              <div class="event-prize"><b>롱기</b><span>꿀 한 통 · 초유 하나</span></div>
+              <div class="event-prize"><b>히든홀</b><span>꼬꼬닭 $100 · 초유 하나</span></div>
+            </div>
+          </details>
+        </div>
+      </section>
       <div id="home-loading" class="loading-wrap">
         <div class="loading-spinner"></div>
         <div class="loading-text">데이터 불러오는 중...</div>
       </div>
       <div id="home-content" style="display:none">
-        <div class="stat-row">
+        <div class="stat-row" id="home-summary">
           <div class="sc"><div class="sl">총 멤버</div><div class="sv" id="home-members">—</div><div class="ss">명</div></div>
           <div class="sc"><div class="sl">총 모임</div><div class="sv" id="home-total-mtg">—</div><div class="ss">차</div></div>
           <div class="sc gold"><div class="sl">전체 평균</div><div class="sv" id="home-avg">—</div><div class="ss">타수</div></div>
@@ -436,6 +543,58 @@ html,body{font-family:'Pretendard',sans-serif;background:var(--cream);color:var(
 
       </div>
     </div>
+    <!-- 핸디 산정 비교 -->
+    <div class="page" id="page-handicap">
+      <div class="section">
+        <div class="hc-intro">
+          <h1>핸디 산정 방식 비교</h1>
+          <p>두 방식의 차이를 확인하고 모임에 맞는 방식을 선택해 주세요. 현재 공식 핸디는 기존 방식으로 유지됩니다.</p>
+        </div>
+        <div class="hc-methods">
+          <section class="hc-method">
+            <span class="hc-badge">기존 방식</span>
+            <h2>10경기 중 8경기</h2>
+            <div class="hc-blocks" role="img" aria-label="최저 타수와 최고 타수 각각 1개 제외, 8개 반영"><span class="omit"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="omit"></span></div>
+            <div class="hc-caption">최저·최고 타수 각각 1개 제외 후 평균</div>
+            <p><b>장점</b>평소 실력을 균형 있게 반영</p>
+            <p><b>단점</b>부진한 경기가 많으면 핸디 상승</p>
+          </section>
+          <section class="hc-method new">
+            <span class="hc-badge">변경 제안</span>
+            <h2>10경기 중 7경기</h2>
+            <div class="hc-blocks" role="img" aria-label="높은 타수 3개 제외, 좋은 7개 반영"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="omit"></span><span class="omit"></span><span class="omit"></span></div>
+            <div class="hc-caption">타수가 높은 3경기 제외 후 평균</div>
+            <p><b>장점</b>좋은 경기 성적과 잠재 실력 반영</p>
+            <p><b>단점</b>기복이 큰 회원에게 상대적으로 불리</p>
+          </section>
+        </div>
+        <div class="hc-subtitle">회원별 핸디 변화</div>
+        <div id="hc-overview" class="hc-overview">데이터를 불러오는 중입니다.</div>
+        <div class="card">
+          <table class="hc-table">
+            <thead><tr><th scope="col">회원</th><th scope="col">기존</th><th scope="col">변경안</th><th scope="col">증감</th></tr></thead>
+            <tbody id="hc-compare-rows"><tr><td colspan="4">데이터를 불러오는 중입니다.</td></tr></tbody>
+          </table>
+        </div>
+        <p class="hc-info">소수점 한 자리 기준 · 증감 = 변경안 − 기존. 불참 경기 제외. 기존 방식은 5경기 미만 단순 평균.</p>
+        <div class="hc-subtitle">신규 회원 산정 기준 (변경안)</div>
+        <div class="card">
+          <table class="hc-table hc-new-members">
+            <thead><tr><th scope="col">참가 기록</th><th scope="col">산정 방식</th></tr></thead>
+            <tbody>
+              <tr><td>1~4회</td><td>전체 평균</td></tr>
+              <tr><td>5회</td><td>좋은 4개 평균</td></tr>
+              <tr><td>6~7회</td><td>좋은 5개 평균</td></tr>
+              <tr><td>8회</td><td>좋은 6개 평균</td></tr>
+              <tr><td>9~10회</td><td>좋은 7개 평균</td></tr>
+              <tr><td>11회 이상</td><td>최근 10회 중 좋은 7개 평균</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hc-info">5회 참가 회원에게도 나쁜 기록 3개를 제외하면 2개 기록만 남습니다. 참가 횟수에 따라 제외할 기록 수를 조정해 신규 회원의 핸디가 지나치게 적은 기록으로 결정되지 않도록 합니다.</p>
+        <p class="hc-info" style="margin-bottom:14px">※ 변경안은 공식 Golf NZ 핸디캡 인덱스가 아닌 TSG 모임핸디 비교안입니다.</p>
+      </div>
+    </div>
   </div>
 
   <div id="tabbar">
@@ -444,11 +603,23 @@ html,body{font-family:'Pretendard',sans-serif;background:var(--cream);color:var(
     <button class="tab-btn" data-page="scores"><span class="ti">📋</span><span class="tl">스코어표</span></button>
     <button class="tab-btn" data-page="player"><span class="ti">📊</span><span class="tl">랭킹·통계</span></button>
     <button class="tab-btn" data-page="hof"><span class="ti">🔥</span><span class="tl">레전드 기록</span></button>
+    <button class="tab-btn" data-page="handicap"><span class="ti">⚖️</span><span class="tl">핸디 산정</span></button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
+
+/* 연말대회 공지는 NZ 현지 12월 20일 종료까지 표시하며, 다음 날에는 기존 통계 카드로 복귀한다. */
+function syncHomeEvent(){
+  const event=document.getElementById('home-event');
+  const summary=document.getElementById('home-summary');
+  const active=Date.now()<Date.parse(event.dataset.expires);
+  event.hidden=!active;
+  summary.hidden=active;
+}
+syncHomeEvent();
+
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyTz9k2Aidcq_I1QRhlSmdmlvK4LVIP8zqbhdGBqWAqVTFDIJxU8CXq2QdmP_ybCGFKJg/exec';
 
 // 전역 데이터
@@ -475,6 +646,7 @@ async function fetchAll(){
     parseRare(rareData);
     showLoading(false);
     renderHome();
+    renderHandicapComparison();
     document.getElementById('top-badge').textContent = `${MT.length}차 완료`;
   } catch(e){
     document.getElementById('home-loading').innerHTML=`
@@ -581,6 +753,34 @@ function hcp(m){
   // 최고·최저 각 1개 제외 후 평균
   const trimmed = [...last10].sort((a,b)=>a-b).slice(1,-1);
   return +(avg(trimmed).toFixed(2));
+}
+// 비교용 계산: 공식 모임핸디(hcp) 및 기존 랭킹에는 영향을 주지 않는다.
+function proposedHcp(m){
+  const scores=att(m).slice(-10).sort((a,b)=>a-b);
+  const n=scores.length;
+  const count=n<=4?n:n===5?4:n<=7?5:n===8?6:7;
+  return n?avg(scores.slice(0,count)):null;
+}
+function renderHandicapComparison(){
+  const tbody=document.getElementById('hc-compare-rows');
+  const overview=document.getElementById('hc-overview');
+  if(!M.length){
+    overview.textContent='라운드 기록을 불러온 뒤 비교할 수 있습니다.';
+    tbody.innerHTML='<tr><td colspan="4">표시할 회원 기록이 없습니다.</td></tr>';
+    return;
+  }
+  const safeName=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const rows=M.map(m=>{
+    const old=hcp(m), next=proposedHcp(m), n=Math.min(10,att(m).length);
+    const oldText=f1(old), nextText=f1(next);
+    const change=old===null||next===null?null:+(Number(nextText)-Number(oldText)).toFixed(1);
+    return {m,old,next,n,oldText,nextText,change};
+  }).sort((a,b)=>(a.old??Infinity)-(b.old??Infinity));
+  const available=rows.filter(x=>x.change!==null);
+  const average=available.length?avg(available.map(x=>x.change)):null;
+  const sign=x=>x===null?'—':x===0?'0.0':(x>0?'+':'')+x.toFixed(1);
+  overview.textContent=(MT.length?MT[MT.length-1].lb+' 기준 · ':'')+available.length+'명 비교'+(average===null?'':' · 평균 '+sign(average)+'타 변화');
+  tbody.innerHTML=rows.map(x=>`<tr><td>${safeName(x.m.n)}${x.n<10?`<span class="hc-count">${x.n}경기</span>`:''}</td><td>${x.oldText}</td><td class="hc-proposed">${x.nextText}</td><td class="hc-delta ${x.change<0?'down':x.change>0?'up':''}">${sign(x.change)}</td></tr>`).join('');
 }
 function ranked(){ return [...M].map(m=>({...m,ch:hcp(m)})).filter(m=>m.ch!==null).sort((a,b)=>a.ch-b.ch); }
 function mtgRows(i){ return M.map(m=>({n:m.n,r:m.r,s:m.s[i]})).filter(x=>x.s!==null).sort((a,b)=>a.s-b.s); }
@@ -793,6 +993,7 @@ function go(id){
   if(id==='scores')     renderScores();
   if(id==='player')     renderPList();
   if(id==='hof')        renderHoF();
+  if(id==='handicap')   renderHandicapComparison();
 }
 
 function switchMtgSub(sub){
