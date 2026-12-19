@@ -259,14 +259,19 @@ html,body{font-family:'Pretendard',sans-serif;background:var(--cream);color:var(
 .hc-intro{background:linear-gradient(135deg,var(--g8),var(--g7));color:#fff;border-radius:var(--rlg);padding:15px 14px;margin-bottom:10px;}
 .hc-intro h1{font-size:20px;margin-bottom:5px;}
 .hc-intro p{font-size:12px;line-height:1.5;color:#e0f0e7;}
-.hc-methods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
-.hc-method{min-width:0;padding:11px 10px;border:1px solid var(--border);border-radius:var(--rmd);background:var(--white);}
-.hc-method.new{background:var(--t0);border-color:var(--tborder);}
-.hc-method h2{font-size:14px;color:var(--g8);margin-bottom:6px;}
-.hc-method.new h2{color:var(--t7);}
-.hc-method .hc-formula{font-size:13px;font-weight:800;line-height:1.5;margin-bottom:8px;}
-.hc-method p{font-size:12px;line-height:1.5;margin:5px 0;word-break:keep-all;overflow-wrap:anywhere;}
-.hc-method b{font-size:11px;color:var(--muted);}
+.hc-methods{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:12px;}
+.hc-method{min-width:0;padding:14px;border:1px solid var(--border);border-radius:var(--rmd);background:var(--white);}
+.hc-method.new{border-color:var(--tborder);}
+.hc-badge{display:inline-block;border-radius:20px;background:var(--g1);color:var(--g7);font-weight:700;font-size:11px;line-height:1.5;padding:2px 9px;margin-bottom:7px;}
+.hc-method.new .hc-badge{background:var(--t1);color:var(--t7);}
+.hc-method h2{font-size:18px;color:var(--text);line-height:1.4;margin-bottom:9px;}
+.hc-blocks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-bottom:7px;}
+.hc-blocks span{min-width:0;height:23px;border-radius:4px;background:var(--g5);}
+.hc-method.new .hc-blocks span{background:var(--t5);}
+.hc-blocks span.omit,.hc-method.new .hc-blocks span.omit{background:#D1D5DB;}
+.hc-caption{font-size:12px;line-height:1.5;color:var(--muted);margin-bottom:8px;}
+.hc-method p{font-size:13px;line-height:1.55;margin:4px 0;word-break:keep-all;overflow-wrap:anywhere;}
+.hc-method b{font-size:13px;color:var(--text);margin-right:4px;}
 .hc-subtitle{font-size:14px;font-weight:800;color:var(--g8);margin:14px 0 7px;}
 .hc-info{font-size:11px;color:var(--muted);line-height:1.55;margin:7px 1px;}
 .hc-table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums;}
@@ -547,16 +552,20 @@ html,body{font-family:'Pretendard',sans-serif;background:var(--cream);color:var(
         </div>
         <div class="hc-methods">
           <section class="hc-method">
-            <h2>기존 방식</h2>
-            <div class="hc-formula">최근 10경기 중<br>최고·최저 각 1개 제외<br>8경기 평균</div>
-            <p><b>장점</b> 잘 친 날과 못 친 날 모두 제외해 평소 실력을 균형 있게 반영</p>
-            <p><b>단점</b> 나쁜 기록이 여러 번이면 핸디가 높아질 수 있음</p>
+            <span class="hc-badge">기존 방식</span>
+            <h2>10경기 중 8경기</h2>
+            <div class="hc-blocks" role="img" aria-label="최저 타수와 최고 타수 각각 1개 제외, 8개 반영"><span class="omit"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="omit"></span></div>
+            <div class="hc-caption">최저·최고 타수 각각 1개 제외 후 평균</div>
+            <p><b>장점</b>평소 실력을 균형 있게 반영</p>
+            <p><b>단점</b>부진한 경기가 많으면 핸디 상승</p>
           </section>
           <section class="hc-method new">
-            <h2>변경 제안</h2>
-            <div class="hc-formula">최근 10경기 중<br>높은 타수 3개 제외<br>좋은 7경기 평균</div>
-            <p><b>장점</b> 좋은 경기 성적을 반영해 잠재 실력 중심으로 산정</p>
-            <p><b>단점</b> 기복이 큰 회원일수록 핸디가 낮아져 부담이 커질 수 있음</p>
+            <span class="hc-badge">변경 제안</span>
+            <h2>10경기 중 7경기</h2>
+            <div class="hc-blocks" role="img" aria-label="높은 타수 3개 제외, 좋은 7개 반영"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="omit"></span><span class="omit"></span><span class="omit"></span></div>
+            <div class="hc-caption">타수가 높은 3경기 제외 후 평균</div>
+            <p><b>장점</b>좋은 경기 성적과 잠재 실력 반영</p>
+            <p><b>단점</b>기복이 큰 회원에게 상대적으로 불리</p>
           </section>
         </div>
         <div class="hc-subtitle">회원별 핸디 변화</div>
