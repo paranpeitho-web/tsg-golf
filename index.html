@@ -253,6 +253,33 @@ html,body{font-family:'Pretendard',sans-serif;background:var(--cream);color:var(
 .event-team .event-average{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;}
 .event-prize{display:grid;grid-template-columns:59px 1fr;gap:7px;padding:7px 0;border-bottom:1px solid var(--tborder);}
 .event-notes p+p{margin-top:8px;}
+/* 핸디 산정 비교 — 공식 핸디 계산과 분리 */
+#tabbar .tab-btn{min-width:0;}
+@media(max-width:360px){#tabbar .tab-btn .tl{font-size:8.5px;letter-spacing:0;}}
+.hc-intro{background:linear-gradient(135deg,var(--g8),var(--g7));color:#fff;border-radius:var(--rlg);padding:15px 14px;margin-bottom:10px;}
+.hc-intro h1{font-size:20px;margin-bottom:5px;}
+.hc-intro p{font-size:12px;line-height:1.5;color:#e0f0e7;}
+.hc-methods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+.hc-method{min-width:0;padding:11px 10px;border:1px solid var(--border);border-radius:var(--rmd);background:var(--white);}
+.hc-method.new{background:var(--t0);border-color:var(--tborder);}
+.hc-method h2{font-size:14px;color:var(--g8);margin-bottom:6px;}
+.hc-method.new h2{color:var(--t7);}
+.hc-method .hc-formula{font-size:13px;font-weight:800;line-height:1.5;margin-bottom:8px;}
+.hc-method p{font-size:12px;line-height:1.5;margin:5px 0;word-break:keep-all;overflow-wrap:anywhere;}
+.hc-method b{font-size:11px;color:var(--muted);}
+.hc-subtitle{font-size:14px;font-weight:800;color:var(--g8);margin:14px 0 7px;}
+.hc-info{font-size:11px;color:var(--muted);line-height:1.55;margin:7px 1px;}
+.hc-table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums;}
+.hc-table th{background:var(--g0);font-size:11px;padding:10px 3px;color:var(--g8);text-align:right;font-weight:700;}
+.hc-table th:first-child,.hc-table td:first-child{text-align:left;padding-left:12px;width:30%;}
+.hc-table th:last-child,.hc-table td:last-child{padding-right:10px;}
+.hc-table td{font-size:13px;padding:9px 3px;border-top:1px solid var(--border);text-align:right;white-space:nowrap;}
+.hc-table td:first-child{white-space:normal;overflow-wrap:anywhere;font-weight:650;}
+.hc-table .hc-proposed{color:var(--t7);font-weight:750;}
+.hc-table .hc-delta.down{color:var(--g7);font-weight:750;}
+.hc-table .hc-delta.up{color:#a33b2c;font-weight:750;}
+.hc-count{display:block;font-size:10px;font-weight:400;color:var(--muted);}
+.hc-overview{margin-bottom:8px;padding:9px 11px;background:var(--gold0);border-radius:9px;font-size:12px;line-height:1.55;color:#654322;}
 </style>
 </head>
 <body>
@@ -509,6 +536,39 @@ html,body{font-family:'Pretendard',sans-serif;background:var(--cream);color:var(
 
       </div>
     </div>
+    <!-- 핸디 산정 비교 -->
+    <div class="page" id="page-handicap">
+      <div class="section">
+        <div class="hc-intro">
+          <h1>핸디 산정 방식 비교</h1>
+          <p>두 방식의 차이를 확인하고 모임에 맞는 방식을 선택해 주세요. 현재 공식 핸디는 기존 방식으로 유지됩니다.</p>
+        </div>
+        <div class="hc-methods">
+          <section class="hc-method">
+            <h2>기존 방식</h2>
+            <div class="hc-formula">최근 10경기 중<br>최고·최저 각 1개 제외<br>8경기 평균</div>
+            <p><b>장점</b> 잘 친 날과 못 친 날 모두 제외해 평소 실력을 균형 있게 반영</p>
+            <p><b>단점</b> 나쁜 기록이 여러 번이면 핸디가 높아질 수 있음</p>
+          </section>
+          <section class="hc-method new">
+            <h2>변경 제안</h2>
+            <div class="hc-formula">최근 10경기 중<br>높은 타수 3개 제외<br>좋은 7경기 평균</div>
+            <p><b>장점</b> 좋은 경기 성적을 반영해 잠재 실력 중심으로 산정</p>
+            <p><b>단점</b> 기복이 큰 회원일수록 핸디가 낮아져 부담이 커질 수 있음</p>
+          </section>
+        </div>
+        <div class="hc-subtitle">회원별 핸디 변화</div>
+        <div id="hc-overview" class="hc-overview">데이터를 불러오는 중입니다.</div>
+        <div class="card">
+          <table class="hc-table">
+            <thead><tr><th scope="col">회원</th><th scope="col">기존</th><th scope="col">변경안</th><th scope="col">증감</th></tr></thead>
+            <tbody id="hc-compare-rows"><tr><td colspan="4">데이터를 불러오는 중입니다.</td></tr></tbody>
+          </table>
+        </div>
+        <p class="hc-info">소수점 한 자리 기준 · 증감 = 변경안 − 기존. 불참 경기 제외.<br>10경기 미만: 변경안은 참가 기록에서 좋은 최대 7경기 평균(비교용 잠정 기준). 기존 방식은 5경기 미만 단순 평균.</p>
+        <p class="hc-info" style="margin-bottom:14px">※ 변경안은 공식 Golf NZ 핸디캡 인덱스가 아닌 TSG 모임핸디 비교안입니다.</p>
+      </div>
+    </div>
   </div>
 
   <div id="tabbar">
@@ -517,6 +577,7 @@ html,body{font-family:'Pretendard',sans-serif;background:var(--cream);color:var(
     <button class="tab-btn" data-page="scores"><span class="ti">📋</span><span class="tl">스코어표</span></button>
     <button class="tab-btn" data-page="player"><span class="ti">📊</span><span class="tl">랭킹·통계</span></button>
     <button class="tab-btn" data-page="hof"><span class="ti">🔥</span><span class="tl">레전드 기록</span></button>
+    <button class="tab-btn" data-page="handicap"><span class="ti">⚖️</span><span class="tl">핸디 산정</span></button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -559,6 +620,7 @@ async function fetchAll(){
     parseRare(rareData);
     showLoading(false);
     renderHome();
+    renderHandicapComparison();
     document.getElementById('top-badge').textContent = `${MT.length}차 완료`;
   } catch(e){
     document.getElementById('home-loading').innerHTML=`
@@ -665,6 +727,32 @@ function hcp(m){
   // 최고·최저 각 1개 제외 후 평균
   const trimmed = [...last10].sort((a,b)=>a-b).slice(1,-1);
   return +(avg(trimmed).toFixed(2));
+}
+// 비교용 계산: 공식 모임핸디(hcp) 및 기존 랭킹에는 영향을 주지 않는다.
+function proposedHcp(m){
+  const scores=att(m).slice(-10).sort((a,b)=>a-b);
+  return scores.length?avg(scores.slice(0,7)):null;
+}
+function renderHandicapComparison(){
+  const tbody=document.getElementById('hc-compare-rows');
+  const overview=document.getElementById('hc-overview');
+  if(!M.length){
+    overview.textContent='라운드 기록을 불러온 뒤 비교할 수 있습니다.';
+    tbody.innerHTML='<tr><td colspan="4">표시할 회원 기록이 없습니다.</td></tr>';
+    return;
+  }
+  const safeName=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const rows=M.map(m=>{
+    const old=hcp(m), next=proposedHcp(m), n=Math.min(10,att(m).length);
+    const oldText=f1(old), nextText=f1(next);
+    const change=old===null||next===null?null:+(Number(nextText)-Number(oldText)).toFixed(1);
+    return {m,old,next,n,oldText,nextText,change};
+  }).sort((a,b)=>(a.old??Infinity)-(b.old??Infinity));
+  const available=rows.filter(x=>x.change!==null);
+  const average=available.length?avg(available.map(x=>x.change)):null;
+  const sign=x=>x===null?'—':x===0?'0.0':(x>0?'+':'')+x.toFixed(1);
+  overview.textContent=(MT.length?MT[MT.length-1].lb+' 기준 · ':'')+available.length+'명 비교'+(average===null?'':' · 평균 '+sign(average)+'타 변화');
+  tbody.innerHTML=rows.map(x=>`<tr><td>${safeName(x.m.n)}${x.n<10?`<span class="hc-count">${x.n}경기</span>`:''}</td><td>${x.oldText}</td><td class="hc-proposed">${x.nextText}</td><td class="hc-delta ${x.change<0?'down':x.change>0?'up':''}">${sign(x.change)}</td></tr>`).join('');
 }
 function ranked(){ return [...M].map(m=>({...m,ch:hcp(m)})).filter(m=>m.ch!==null).sort((a,b)=>a.ch-b.ch); }
 function mtgRows(i){ return M.map(m=>({n:m.n,r:m.r,s:m.s[i]})).filter(x=>x.s!==null).sort((a,b)=>a.s-b.s); }
@@ -877,6 +965,7 @@ function go(id){
   if(id==='scores')     renderScores();
   if(id==='player')     renderPList();
   if(id==='hof')        renderHoF();
+  if(id==='handicap')   renderHandicapComparison();
 }
 
 function switchMtgSub(sub){
