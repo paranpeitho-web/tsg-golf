@@ -71,6 +71,18 @@ html,body{font-family:'Pretendard',sans-serif;background:var(--cream);color:var(
 .ri-name{font-size:14px;font-weight:600;}
 .ri-det{font-size:11px;color:var(--muted);margin-top:1px;}
 .ri-hcp{font-size:20px;font-weight:800;color:var(--g8);flex-shrink:0;}
+/* 홈 전체 랭킹: 소수점 산정 핸디와 정수 모임 핸디 */
+#home-rank .ri,.home-rank-head{display:grid;grid-template-columns:28px minmax(0,1fr) 54px 54px 9px;align-items:center;gap:7px;padding:13px 14px;}
+#home-rank .ri-raw{font-size:15px;font-weight:650;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums;}
+#home-rank .ri-hcp{text-align:center;font-variant-numeric:tabular-nums;}
+.home-rank-head{background:var(--g0);border-bottom:1px solid var(--border);padding-top:9px;padding-bottom:9px;font-size:10px;font-weight:600;color:var(--muted);text-align:center;white-space:nowrap;}
+.home-rank-head .round-hcp{color:var(--g8);}
+#home-rank .ri-det{line-height:1.4;word-break:keep-all;}
+@media(max-width:360px){
+  #home-rank .ri,.home-rank-head{grid-template-columns:26px minmax(0,1fr) 48px 48px 7px;gap:5px;padding-left:10px;padding-right:10px;}
+  #home-rank .rn{width:26px;height:26px;}
+  #home-rank .ri-det{font-size:10px;}
+}
 
 /* ACCORDION — 모임 */
 .acc-wrap{margin-bottom:10px;}
@@ -416,8 +428,11 @@ html,body{font-family:'Pretendard',sans-serif;background:var(--cream);color:var(
           </details>
         </div>
         <div class="section">
-          <div class="sec-title">전체 랭킹 <span style="font-size:11px;font-weight:400;color:var(--muted)">반올림 적용된 모임 핸디 · 모임때 사용하세요</span></div>
-          <div class="card" style="margin-bottom:14px"><div id="home-rank"></div></div>
+          <div class="sec-title">전체 랭킹 <span style="font-size:11px;font-weight:400;color:var(--muted)">모임 핸디는 반올림한 정수</span></div>
+          <div class="card" style="margin-bottom:14px">
+            <div class="home-rank-head"><span></span><span></span><span>산정 핸디</span><span class="round-hcp">모임 핸디</span><span></span></div>
+            <div id="home-rank"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -1100,6 +1115,7 @@ function renderHome(){
         <div class="ri-name">${m.n}${rb(m.r)}</div>
         <div class="ri-det">${att(m).length}회 참가 · 평균 ${f1(avg(att(m)))}타</div>
       </div>
+      <div class="ri-raw">${f1(m.ch)}</div>
       <div class="ri-hcp">${Math.round(m.ch)}</div>
       <span style="color:var(--border);font-size:14px">›</span>
     </div>`).join('');
